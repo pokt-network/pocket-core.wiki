@@ -1,5 +1,3 @@
-# Developer Setup Guide
-
 ## Who's this guide for?
 This guide is for anyone working on contributing to the development and implementation of Pocket Core. This guide will evolve alongside the development of this project and will be kept updated if any major changes that affect this setup process.
 
