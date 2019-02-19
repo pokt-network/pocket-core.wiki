@@ -71,6 +71,11 @@ localhost:8081/v1/relay/
 Response from hosted chain
 ### Example
 `curl --data {params object} localhost:8081/v1/relay/`
+
+### Params Object Example:
+````
+{"blockchain":"ethereum","netid":"0","version":"0","data":"<Ethereum JSONRPC string>","devid":"DEVID1"}
+````
 ***
 
 ## Client API Reference
