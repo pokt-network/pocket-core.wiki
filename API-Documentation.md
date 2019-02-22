@@ -77,14 +77,10 @@ Response from hosted chain
 {"blockchain":"ethereum","netid":"0","version":"0","data":"<Ethereum JSONRPC string>","devid":"DEVID1"}
 ````
 ***
-
-## Client API Reference
-Pocket Core's Client RPC is for all things blockchain specific. What is meant by this is any API call that does pertaining to the Pocket Blockchain will be accessed through this endpoint. Think anything that could be found withing Bitcoin or Ethereum will be accessed through this endpoint.
-***
 ### Name
 Register
 ### Path
-localhost:8080/v1/register
+localhost:8081/v1/register
 ### Parameters
 ````
 {
@@ -111,7 +107,7 @@ Success or failure message
 ### Name
 UnRegister
 ### Path
-localhost:8080/v1/unregister
+localhost:8081/v1/unregister
 ### Parameters
 ````
 {
