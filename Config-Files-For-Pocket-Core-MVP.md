@@ -16,6 +16,7 @@ Example **chains.json** file (should be located in the pocket data directory).
       "netid": "0",
       "version": "0"
     },
+    "host":"localhost",
     "port": "8545",
     "medium": "rpc"
   },
@@ -25,6 +26,7 @@ Example **chains.json** file (should be located in the pocket data directory).
       "netid": "0",
       "version": "0"
     },
+    "host":"localhost",
     "port": "8332",
     "medium": "rpc"
   }
@@ -35,8 +37,6 @@ Example **chains.json** file (should be located in the pocket data directory).
 `netid` is the network id that you are running of the specific hosted blockchain.
 
 `version` is the version of the client running. For MVP, this should always be set to 0
-
-`port` is the local port that you are running the hosted chain rpc client on.
 
 ***
 ### Dispatch Node Only
