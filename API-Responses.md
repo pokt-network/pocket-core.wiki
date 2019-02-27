@@ -2,14 +2,14 @@
 ````
 [
   {
-    "<blockchain_name>V<version>|NetID <netid>": [
+    "<blockchain_name>|<version>|<netid>": [
       "ip1:port1",
       "ip2:port2",
       "ip3:port3"
     ]
   },
   {
-    "<blockchain_name>V<version>|NetID <netid>": [
+    "<blockchain_name>|<version>|<netid>": [
       "ip4:port4",
       "ip5:port5",
       "ip6:port6"
@@ -40,12 +40,12 @@
 ````
 [
   {
-    "ethereumV0|NetID 1": [
+    "ethereum|0|1": [
       "8.8.8.8:8081"
     ]
   },
   {
-    "bitcoinV0|NetID 1":[
+    "bitcoin|0|1":[
     "8.8.8.8:8081",
     "8.8.8.9:8081"
     ]
