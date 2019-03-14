@@ -21,7 +21,7 @@ localhost:8081/v1/report
 ### Parameters
 ````
 {
-  "GID": "string",
+  "IP": "string",
   "Message": "string"
 }
 ````
