@@ -19,4 +19,4 @@ Defaults to `datadir/chains.json` and `datadir/developer_whitelist.json` Which v
 
 ### Examples
 
-$ docker run -e POCKET_CORE_DISPATCH_PORT=443 -e POCKET_CORE_SERVICE_GID=xxxxx  -it pokt
+`$ docker run -e POCKET_CORE_DISPATCH_PORT=443 -e POCKET_CORE_SERVICE_GID=xxxxx  -it pokt`
