@@ -1,5 +1,3 @@
-# Pocket Core service MVP master 
-
 ### Environment variables configuration
 
 #### POCKET_CORE_DISPATCH_IP
@@ -13,8 +11,10 @@ Absolute path to the datadirectory (defaults to `datadir`)
 
 #### POCKET_CORE_S3_CONFIG_URL
 S3 bucket or S3 bucket and directory path to download configurations from
-The path should contain `chains.json` and `developer_whitelist.json` files
-(defaults to `datadir/chains.json` `datadir/developer_whitelist.json`) Which are `[]` (empty)
+
+The path should contain `chains.json` and `developer_whitelist.json` files which will be provided from the pocket organization
+
+Defaults to `datadir/chains.json` and `datadir/developer_whitelist.json` Which values are `[]` (empty)
 
 
 ### Examples
