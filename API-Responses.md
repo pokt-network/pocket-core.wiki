@@ -1,23 +1,4 @@
-## Response To Dispatch Request
-````
-[
-  {
-    "<blockchain_name>|<version>|<netid>": [
-      "ip1:port1",
-      "ip2:port2",
-      "ip3:port3"
-    ]
-  },
-  {
-    "<blockchain_name>|<version>|<netid>": [
-      "ip4:port4",
-      "ip5:port5",
-      "ip6:port6"
-    ]
-  }
-]
-````
-### Example Request Response
+### Example Dispatch Request Response
 ##### Request
 ````
 {
@@ -40,15 +21,20 @@
 ````
 [
   {
-    "ethereum|0|1": [
-      "8.8.8.8:8081"
-    ]
+   "name": "ETH",
+   "version": "0",
+   "netid": "4",
+   "ips": [
+    "8.8.8.8:8081"
+   ]
   },
-  {
-    "bitcoin|0|1":[
-    "8.8.8.8:8081",
+ {
+   "name": "BTC",
+   "version": "0",
+   "netid": "1",
+   "ips": [
     "8.8.8.9:8081"
-    ]
-  }
+   ]
+ }
 ]
 ````
