@@ -6,13 +6,11 @@
   "Blockchains": [
     {
       "Name": "ethereum",
-      "NetID": "1",
-      "Version": "0"
+      "NetID": "1"
     },
     {
       "Name": "bitcoin",
-      "NetID": "1",
-      "Version": "0"
+      "NetID": "1"
     }
   ]
 }
@@ -21,16 +19,14 @@
 ````
 [
   {
-   "name": "ETH",
-   "version": "0",
+   "name": "ETH"
    "netid": "4",
    "ips": [
     "8.8.8.8:8081"
    ]
   },
  {
-   "name": "BTC",
-   "version": "0",
+   "name": "BTC"
    "netid": "1",
    "ips": [
     "8.8.8.9:8081"
