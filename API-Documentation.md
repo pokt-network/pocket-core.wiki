@@ -42,8 +42,7 @@ localhost:8081/v1/dispatch
   "Blockchains": [
     {
       "Name": "string",
-      "NetID": "string",
-      "Version": "string"
+      "NetID": "string"
     }
   ]
 }
@@ -61,8 +60,7 @@ localhost:8081/v1/relay/
 ````
 {
   "Blockchain": "string",
-  "NetworkID": "string",
-  "Version": "string",
+  "NetworkID": "string"
   "Data": "string",
   "DevID": "string"
 }
@@ -74,7 +72,7 @@ Response from hosted chain
 
 ### Params Object Example:
 ````
-{"blockchain":"ethereum","netid":"0","version":"0","data":"<Ethereum JSONRPC string>","devid":"DEVID1"}
+{"blockchain":"ethereum","netid":"0","data":"<Ethereum JSONRPC string>","devid":"DEVID1"}
 ````
 ***
 ### Name
@@ -93,8 +91,7 @@ localhost:8081/v1/register
   "Blockchains": [
     {
       "Name": "string",
-      "NetID": "string",
-      "Version": "string"
+      "NetID": "string"
     }
   ]
 }
@@ -120,8 +117,7 @@ localhost:8081/v1/unregister
   "Blockchains": [
     {
       "Name": "string",
-      "NetID": "string",
-      "Version": "string"
+      "NetID": "string"
     }
   ]
 }
