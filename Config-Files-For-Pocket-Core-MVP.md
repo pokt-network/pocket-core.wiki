@@ -13,8 +13,7 @@ Example **chains.json** file (should be located in the pocket data directory).
   {
     "blockchain": {
       "name": "ethereum",
-      "netid": "0",
-      "version": "0"
+      "netid": "0"
     },
     "host":"localhost",
     "port": "8545",
@@ -23,8 +22,7 @@ Example **chains.json** file (should be located in the pocket data directory).
   {
     "blockchain": {
       "name": "bitcoin",
-      "netid": "0",
-      "version": "0"
+      "netid": "0"
     },
     "host":"localhost",
     "port": "8332",
@@ -35,8 +33,6 @@ Example **chains.json** file (should be located in the pocket data directory).
 `name` is the name of the hosted blockchain. As of now, the convention is to put the full name of the network (as shown above)
 
 `netid` is the network id that you are running of the specific hosted blockchain.
-
-`version` is the version of the client running. For MVP, this should always be set to 0
 
 ***
 ### Dispatch Node Only
