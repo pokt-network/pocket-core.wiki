@@ -100,37 +100,11 @@ $ docker run
     -it poktnetwork/pocket-core:mvp-latest
 ```
 
-
-#### Running service node with custom dispatch using s3 config
-
-```
-$ docker run 
-    -e POCKET_CORE_DISPATCH_IP=myowndispatchserver.com
-    -e POCKET_CORE_DISPATCH_PORT=443 
-    -e POCKET_CORE_SERVICE_GID=GID99  
-    -e POCKET_CORE_S3_CONFIG_URL=s3://mypocketconfigbucket/
-    -it poktnetwork/pocket-core:mvp-latest
-```
-
-#### Running service node with custom dispatch and local configuration
-
-```
-$ docker run 
-    -e POCKET_CORE_DISPATCH_IP=myowndispatchserver.com
-    -e POCKET_CORE_DISPATCH_PORT=443 
-    -e POCKET_CORE_SERVICE_GID=GID99  
-    -e POCKET_CORE_DEVELOPER_WHITELIST='["DEVELOPER_OVER_9999"]'
-    -e POCKET_CORE_SERVICE_WHITELIST='["SERVICE999"]'
-    -e POCKET_CORE_CHAINS='[{"blockchain":{"name":"AION","netid":"256","version":"0"},"port":"80","medium":"rpc","host":"myaionmainnetnode.com"},{"blockchain":{"name":"AION","netid":"32","version":"0"},"port":"80","medium":"rpc","host":"myaionmasterynode.com"},{"blockchain":{"name":"ETH","netid":"1","version":"0"},"port":"80","medium":"rpc","host":"mygethmainnetnode.com"},{"blockchain":{"name":"ETH","netid":"4","version":"0"},"port":"80","medium":"rpc","host":"mygethtestnetnode.com"}]'
-    -it poktnetwork/pocket-core:mvp-latest
-
-```
-
-
 #### Running service node with local configuration
 
 ```
 $ docker run 
+    -e POCKET_CORE_DISPATCH_IP=dispatch.pokt.network
     -e POCKET_CORE_SERVICE_GID=GID99  
     -e POCKET_CORE_DEVELOPER_WHITELIST='["DEVELOPER_OVER_9999"]'
     -e POCKET_CORE_SERVICE_WHITELIST='["SERVICE999"]'
