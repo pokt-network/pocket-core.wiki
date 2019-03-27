@@ -51,9 +51,9 @@ You can define Pocket Core’s configuration in various ways:
 Receives a URL for S3 bucket or S3 bucket and directory path to download configurations from
 If not provided, it starts using the env variables `POCKET_CORE_DEVELOPER_WHITELIST`, `POCKET_CORE_CHAINS` `POCKET_CORE_SERVICE_WHITELIST`
 
-The path should contain `chains.json` and `developer_whitelist.json` files which will be provided from the Ppocket organization
+The path should contain `chains.json` and `developer_whitelist.json` files, the latest which will be provided from the Pocket Core team. Refer to the [configuration files for Pocket Core MVP](https://github.com/pokt-network/pocket-core/wiki/Config-Files-For-Pocket-Core-MVP)
 
-In order to download the configuration properly from Ss3. You will also need to define:
+In order to download the configuration properly from S3. You will also need to define:
 
 - AWS_ACCESS_KEY_ID
 - AWS_SECRET_ACCESS_KEY
