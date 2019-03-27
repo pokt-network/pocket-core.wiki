@@ -48,7 +48,24 @@ localhost:8081/v1/dispatch
 }
 ````
 ### Returns
-Zero or more service nodes
+````
+[
+  {
+   "name": "ETH"
+   "netid": "4",
+   "ips": [
+    "8.8.8.8:8081"
+   ]
+  },
+ {
+   "name": "BTC"
+   "netid": "1",
+   "ips": [
+    "8.8.8.9:8081"
+   ]
+ }
+]
+````
 ### Example
 `curl --data {params object} localhost:8081/v1/dispatch`
 ***
