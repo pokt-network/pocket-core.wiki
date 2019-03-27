@@ -1,5 +1,7 @@
 ## General
 
+[Home](https://github.com/pokt-network/pocket-core/wiki)
+
 ### How to contribute
 
 [Developer Setup Guide](https://github.com/pokt-network/pocket-core/wiki/Developer-Setup-Guide)
