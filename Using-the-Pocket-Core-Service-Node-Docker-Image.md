@@ -8,6 +8,17 @@ _NOTE: For more information about the configuration files, please refer to [conf
 
 ## Server configuration related variables
 
+
+#### POCKET_CORE_SERVICE_IP `Required`
+The IP, domain, loadbalancer or proxy that points to the service nodes.
+
+> Example `POCKET_CORE_SERVICE_IP=yourdomain.com`
+
+> Example `POCKET_CORE_SERVICE_IP=x.x.x.x`
+
+> Defaults to `POCKET_CORE_SERVICE_IP=127.0.0.1`
+
+
 #### POCKET_CORE_SERVICE_GID `Required`
 The unique identifier for all of your Service Nodes instances. This GID will be provided by the 
 Pocket Core team and will serve as the primary means of authentication with the Trusted MVP Dispatch Node
@@ -100,8 +111,10 @@ Receives a .json with the chains.json information
 ``` 
 $ docker run 
     -e POCKET_CORE_DISPATCH_IP=dispatch.pokt.network
+    -e POCKET_CORE_SERVICE_IP=yourservice.com
     -e POCKET_CORE_DISPATCH_PORT=443 
     -e POCKET_CORE_SERVICE_GID=GID99  
+    -e POCKET_CORE_SERVICE_IP=yourservice.com
     -e POCKET_CORE_S3_CONFIG_URL=s3://mypocketconfigbucket/
     -it poktnetwork/pocket-core:mvp-latest
 ```
@@ -111,6 +124,7 @@ $ docker run
 ```
 $ docker run 
     -e POCKET_CORE_DISPATCH_IP=dispatch.pokt.network
+    -e POCKET_CORE_SERVICE_IP=yourservice.com
     -e POCKET_CORE_SERVICE_GID=GID99  
     -e POCKET_CORE_DEVELOPER_WHITELIST='["DEVELOPER_OVER_9999"]'
     -e POCKET_CORE_SERVICE_WHITELIST='["SERVICE999"]'
