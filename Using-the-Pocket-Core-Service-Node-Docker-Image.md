@@ -8,9 +8,10 @@ _NOTE: For more information about the configuration files, please refer to [conf
 
 ## Server configuration related variables
 
-
 #### POCKET_CORE_SERVICE_IP `Required`
 The IP, domain, loadbalancer or proxy that points to the service nodes.
+
+_NOTE: In case you are hosting more than one service node and/or will expect to receive higher traffic, we suggest to set it up behind a load balancer_
 
 > Example `POCKET_CORE_SERVICE_IP=yourdomain.com`
 
@@ -19,11 +20,14 @@ The IP, domain, loadbalancer or proxy that points to the service nodes.
 > Defaults to `POCKET_CORE_SERVICE_IP=127.0.0.1`
 
 
-#### POCKET_CORE_SERVICE_GID `Required`
-The unique identifier for all of your Service Nodes instances. This GID will be provided by the 
-Pocket Core team and will serve as the primary means of authentication with the Trusted MVP Dispatch Node
+#### POCKET_CORE_SERVICE_PORT
+The port to be used to connect using your `POCKET_CORE_SERVICE_IP`
 
-> Example `POCKET_CORE_SERVICE_GID=GID1`
+_NOTE: In case you are going to production, we suggest to use `443` and setup properly `HTTPS`_
+
+> Example `POCKET_CORE_SERVICE_PORT=443`
+
+> Defaults to `POCKET_CORE_SERVICE_PORT=80`
 
 #### POCKET_CORE_DISPATCH_IP
 Dispatch node address
@@ -39,6 +43,13 @@ Dispatch node port (defaults to `443`)
 > Defaults to `443`
 
 > Example `POCKET_CORE_DISPATCH_PORT=443`
+
+
+#### POCKET_CORE_SERVICE_GID `Required`
+The unique identifier for all of your Service Nodes instances. This GID will be provided by the 
+Pocket Core team and will serve as the primary means of authentication with the Trusted MVP Dispatch Node
+
+> Example `POCKET_CORE_SERVICE_GID=GID1`
 
 #### POCKET_PATH_DATADIR 
 Absolute path to the data directory (defaults to `datadir`)
@@ -111,10 +122,10 @@ Receives a .json with the chains.json information
 ``` 
 $ docker run 
     -e POCKET_CORE_DISPATCH_IP=dispatch.pokt.network
+    -e POCKET_CORE_DISPATCH_PORT=443
     -e POCKET_CORE_SERVICE_IP=yourservice.com
-    -e POCKET_CORE_DISPATCH_PORT=443 
+    -e POCKET_CORE_SERVICE_PORT=80 
     -e POCKET_CORE_SERVICE_GID=GID99  
-    -e POCKET_CORE_SERVICE_IP=yourservice.com
     -e POCKET_CORE_S3_CONFIG_URL=s3://mypocketconfigbucket/
     -it poktnetwork/pocket-core:mvp-latest
 ```
@@ -124,7 +135,9 @@ $ docker run
 ```
 $ docker run 
     -e POCKET_CORE_DISPATCH_IP=dispatch.pokt.network
+    -e POCKET_CORE_DISPATCH_PORT=443
     -e POCKET_CORE_SERVICE_IP=yourservice.com
+    -e POCKET_CORE_SERVICE_PORT=80
     -e POCKET_CORE_SERVICE_GID=GID99  
     -e POCKET_CORE_DEVELOPER_WHITELIST='["DEVELOPER_OVER_9999"]'
     -e POCKET_CORE_SERVICE_WHITELIST='["SERVICE999"]'
