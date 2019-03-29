@@ -20,7 +20,7 @@ _NOTE: In case you are hosting more than one service node and/or will expect to 
 > Defaults to `POCKET_CORE_SERVICE_IP=127.0.0.1`
 
 
-#### POCKET_CORE_SERVICE_PORT
+#### POCKET_CORE_SERVICE_PORT `Required`
 The port to be used to connect using your `POCKET_CORE_SERVICE_IP`
 
 _NOTE: In case you are going to production, we suggest to use `443` and setup properly `HTTPS`_
