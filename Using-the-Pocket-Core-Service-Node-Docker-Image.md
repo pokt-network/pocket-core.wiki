@@ -1,4 +1,4 @@
-## Configuring your Pocket Core Service Node
+## Configuring your Pocket Core Service Node using environment variables
 
 #### POCKET_CORE_SERVICE_GID `Required`
 The unique identifier for all of your Service Nodes instances. This GID will be provided by the 
@@ -33,69 +33,100 @@ Absolute path to the data directory (defaults to `datadir`)
 
 > Example `POCKET_PATH_DATADIR=datadir`
 
-## Node configuration related variables
+## The `chains.json` file
 
-You can define Pocket Core’s configuration in various ways:
+In order to connect your Pocket Core instance to your blockchain nodes, you're going to need to specify a `chains.json` file, which you can do in different ways:
 
-- Fetching configuration from S3 bucket
-- Passing local configuration via env variable
-- Mapping `datadir` or config folder to a folder with your custom configuration files
+- Fetching your `chains.json` configuration file from a S3 bucket.
+- Passing `chains.json` configuration via environment variable.
+- Mapping `POCKET_PATH_DATADIR` to a folder with your `chains.json`.
 
-### Fetching configuration from S3 bucket
+Please see the example below to see what the contents of the `chains.json` file must be:
+
+````
+[
+  {
+    "blockchain": {
+      "name": "ETH",
+      "netid": "4"
+    },
+    "host":"mygethrinkebynode.com",
+    "port": "443",
+    "medium": "rpc"
+  },
+  {
+    "blockchain": {
+      "name": "AION",
+      "netid": "32"
+    },
+    "host":"myaionmasterynode.com",
+    "port": "443",
+    "medium": "rpc"
+  }
+]
+````
+
+`name` is the name of the hosted blockchain. As of now, the convention is to put the ticker of the network in uppercase (as shown above).
+
+`netid` is the network id that you are running of the specific hosted blockchain, this is used to differentiate a testnet request from a mainnet one. The convention is to use whatever identifies that specific network (e.g. `4` for Ethereum's Rinkeby testnet, `32` for AION's Mastery testnet).
+
+`host` is the host in which you are running the specified blockchain node. Make sure your Docker Container has network access to this host, if Pocket Core cannot reach it, it won't spin up. For more information on Docker Networking please refer to the following link: [https://docs.docker.com/network/](https://docs.docker.com/network/).
+
+`port` is the port in which you are running the specified blockchain node, in the `host` mentioned above.
+
+`medium` is the medium by which Pocket Core will connect to your blockchain node, currently `rpc` is the only supported medium of communication.
+
+### Fetching `chains.json` from a S3 bucket
 
 #### POCKET_CORE_S3_CONFIG_URL `Required`
-Receives a URL for S3 bucket or S3 bucket and directory path to download configurations from
-If not provided, it will lookup your configuration using the `POCKET_CORE_CHAINS` env variable.
+Receives a URL for a S3 bucket or a S3 bucket and directory path to download configurations from. If not provided, it will lookup your configuration using the `POCKET_CORE_CHAINS` environment variable. The bucket must contain a file named `chains.json`.
 
-The bucket should contain a file named `chains.json`. Refer to the [configuration files for Pocket Core MVP](https://github.com/pokt-network/pocket-core/wiki/Config-Files-For-Pocket-Core-MVP)
+In order to download the configuration properly from S3. You will also need to define the following environment variables by using the `-e` flag of the `docker run` command:
 
-In order to download the configuration properly from S3. You will also need to define the following environment variables:
-
-- AWS_ACCESS_KEY_ID
-- AWS_SECRET_ACCESS_KEY
-- AWS_DEFAULT_REGION
+- `-e AWS_ACCESS_KEY_ID=xxx`
+- `-e AWS_SECRET_ACCESS_KEY=xxx`
+- `-e AWS_DEFAULT_REGION=us-east-1`
 
 > Example with bucket: `POCKET_CORE_S3_CONFIG_URL=s3://mypocketconfigbucket/`
 
 > Example with bucket subdirectory: sub-directory `POCKET_CORE_S3_CONFIG_URL=s3://mypocketconfigbucket/staging`
 
-## Passing local configuration via env variable
+#### Example
+
+Please refer to example below to see how you can run a Pocket Core Service Node using S3 to fetch your `chains.json` configuration:
+
+``` 
+$ docker pull poktnetwork/pocket-core:mvp-latest &&
+  docker run 
+    -e POCKET_CORE_SERVICE_IP=yourservicenode.com
+    -e POCKET_CORE_SERVICE_PORT=443 
+    -e POCKET_CORE_SERVICE_GID=EXAMPLE_GID  
+    -e POCKET_CORE_S3_CONFIG_URL=s3://mypocketconfigbucket/
+    -e AWS_ACCESS_KEY_ID=xxx
+    -e AWS_SECRET_ACCESS_KEY=xxx
+    -e AWS_DEFAULT_REGION=us-east-1
+    -it poktnetwork/pocket-core:mvp-latest
+```
+
+### Passing `chains.json` configuration via environment variable
+
+Pocket Core also allows you to pass in the `chains.json` contents via an environment variable described below.
 
 #### POCKET_CORE_CHAINS `Required`
-Receives a JSON Array with the chains.json information, for more information about the structure 
+Receives a JSON Array with the `chains.json` information.
 
 > Defaults to `[]`
 
 > Example `POCKET_CORE_CHAINS='[{"blockchain":{"name":"AION","netid":"32"},"port":"80","medium":"rpc","host":"myaionmasterynode.com"},{"blockchain":{"name":"ETH","netid":"4"},"port":"80","medium":"rpc","host":"mygethtestnetnode.com"}]'`
 
-## Examples
-
-
-#### Running Service Node with the official Pocket Trusted MVP Dispatch Node using S3 config
-
-``` 
-$ docker run 
-    -e POCKET_CORE_DISPATCH_IP=dispatch.pokt.network
-    -e POCKET_CORE_DISPATCH_PORT=443
-    -e POCKET_CORE_SERVICE_IP=yourservice.com
-    -e POCKET_CORE_SERVICE_PORT=80 
-    -e POCKET_CORE_SERVICE_GID=GID99  
-    -e POCKET_CORE_S3_CONFIG_URL=s3://mypocketconfigbucket/
-    -it poktnetwork/pocket-core:mvp-latest
-```
-
-#### Running Service Node with local configuration
+#### Example
 
 ```
-$ docker run 
-    -e POCKET_CORE_DISPATCH_IP=dispatch.pokt.network
-    -e POCKET_CORE_DISPATCH_PORT=443
-    -e POCKET_CORE_SERVICE_IP=yourservice.com
-    -e POCKET_CORE_SERVICE_PORT=80
-    -e POCKET_CORE_SERVICE_GID=GID99  
-    -e POCKET_CORE_DEVELOPER_WHITELIST='["DEVELOPER_OVER_9999"]'
-    -e POCKET_CORE_SERVICE_WHITELIST='["SERVICE999"]'
+$ docker pull poktnetwork/pocket-core:mvp-latest && 
+  docker run 
+    -e POCKET_CORE_SERVICE_IP=yourservicenode.com
+    -e POCKET_CORE_SERVICE_PORT=443
+    -e POCKET_CORE_SERVICE_GID=EXAMPLE_GID  
     -e POCKET_CORE_CHAINS='[{"blockchain":{"name":"AION","netid":"256","version":"0"},"port":"80","medium":"rpc","host":"myaionmainnetnode.com"},{"blockchain":{"name":"AION","netid":"32","version":"0"},"port":"80","medium":"rpc","host":"myaionmasterynode.com"},{"blockchain":{"name":"ETH","netid":"1","version":"0"},"port":"80","medium":"rpc","host":"mygethmainnetnode.com"},{"blockchain":{"name":"ETH","netid":"4","version":"0"},"port":"80","medium":"rpc","host":"mygethtestnetnode.com"}]'
     -it poktnetwork/pocket-core:mvp-latest
-
 ```
