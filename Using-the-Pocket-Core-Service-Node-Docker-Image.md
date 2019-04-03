@@ -1,3 +1,13 @@
+## Prerequisites
+
+* Having Docker available in the server machine, for installation please refer to the following link: [https://docs.docker.com/install](https://docs.docker.com/install).
+
+## Using `docker run`
+
+During this tutorial we will be using the `docker run` and a series of environment variables to configure your Pocket Core Service Node. All environment variables are passed using the `-e` argument of the `docker run` command. For example:
+
+> `docker run -e MY_VAR=myvalue -it poktnetwork/pocket-core:mvp-latest`
+
 ## Configuring your Pocket Core Service Node using environment variables
 
 #### POCKET_CORE_SERVICE_GID `Required`
