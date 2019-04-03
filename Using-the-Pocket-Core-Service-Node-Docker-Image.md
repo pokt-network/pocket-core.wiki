@@ -119,6 +119,7 @@ Please refer to example below to see how you can run a Pocket Core Service Node 
 
 ``` 
 $ docker run 
+    -p 8081:8081
     -e POCKET_CORE_SERVICE_IP=yourservicenode.com
     -e POCKET_CORE_SERVICE_PORT=443 
     -e POCKET_CORE_SERVICE_GID=EXAMPLE_GID  
@@ -144,6 +145,7 @@ Receives a JSON Array with the `chains.json` information.
 
 ```
 $ docker run 
+    -p 8081:8081
     -e POCKET_CORE_SERVICE_IP=yourservicenode.com
     -e POCKET_CORE_SERVICE_PORT=443
     -e POCKET_CORE_SERVICE_GID=EXAMPLE_GID  
@@ -158,6 +160,7 @@ Docker allows you to map a directory in the host machine to a directory in the D
 ```
 $ docker run 
     -u root
+    -p 8081:8081
     -e POCKET_CORE_SERVICE_IP=yourservicenode.com
     -e POCKET_CORE_SERVICE_PORT=443
     -e POCKET_CORE_SERVICE_GID=EXAMPLE_GID  
@@ -170,6 +173,7 @@ Or if you modified the data dir location using the `POCKET_PATH_DATADIR`, you mu
 ```
 $ docker run 
     -u root
+    -p 8081:8081
     -e POCKET_CORE_SERVICE_IP=yourservicenode.com
     -e POCKET_CORE_SERVICE_PORT=443
     -e POCKET_CORE_SERVICE_GID=EXAMPLE_GID
