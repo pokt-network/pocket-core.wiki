@@ -30,13 +30,19 @@ _NOTE: In case you are going to production, we suggest to use `443` and setup pr
 
 > Defaults to `POCKET_CORE_SERVICE_PORT=80`
 
+#### POCKET_CORE_CHAINS `Required`
+Receives a JSON Array with the chains.json information, for more information about the structure 
+
+> Defaults to `[]`
+
+> Example `POCKET_CORE_CHAINS='[{"blockchain":{"name":"AION","netid":"32"},"port":"80","medium":"rpc","host":"myaionmasterynode.com"},{"blockchain":{"name":"ETH","netid":"4"},"port":"80","medium":"rpc","host":"mygethtestnetnode.com"}]'`
+
 #### POCKET_PATH_DATADIR 
 Absolute path to the data directory (defaults to `datadir`)
 
 > Defaults to `datadir`
 
 > Example `POCKET_PATH_DATADIR=datadir`
-
 
 ## Node configuration related variables
 
@@ -50,48 +56,21 @@ You can define Pocket Core’s configuration in various ways:
 
 #### POCKET_CORE_S3_CONFIG_URL `Required`
 Receives a URL for S3 bucket or S3 bucket and directory path to download configurations from
-If not provided, it starts using the env variables `POCKET_CORE_DEVELOPER_WHITELIST`, `POCKET_CORE_CHAINS` `POCKET_CORE_SERVICE_WHITELIST`
+If not provided, it will lookup your configuration using the `POCKET_CORE_CHAINS` env variable.
 
-The path should contain `chains.json` and `developer_whitelist.json` files, the latest which will be provided from the Pocket Core team. Refer to the [configuration files for Pocket Core MVP](https://github.com/pokt-network/pocket-core/wiki/Config-Files-For-Pocket-Core-MVP)
+The bucket should contain a file named `chains.json`. Refer to the [configuration files for Pocket Core MVP](https://github.com/pokt-network/pocket-core/wiki/Config-Files-For-Pocket-Core-MVP)
 
-In order to download the configuration properly from S3. You will also need to define:
+In order to download the configuration properly from S3. You will also need to define the following environment variables:
 
 - AWS_ACCESS_KEY_ID
 - AWS_SECRET_ACCESS_KEY
 - AWS_DEFAULT_REGION
-
-
-> Defaults to `[]` and starts using the env variables `POCKET_CORE_DEVELOPER_WHITELIST`, `POCKET_CORE_CHAINS` `POCKET_CORE_SERVICE_WHITELIST`
 
 > Example with bucket: `POCKET_CORE_S3_CONFIG_URL=s3://mypocketconfigbucket/`
 
 > Example with bucket subdirectory: sub-directory `POCKET_CORE_S3_CONFIG_URL=s3://mypocketconfigbucket/staging`
 
 ## Passing local configuration via env variable
-
-#### POCKET_CORE_DEVELOPER_WHITELIST `Required`
-Receives a .json with the developer whitelists
-
-> Defaults to `[]`
-
-> Example `POCKET_CORE_DEVELOPER_WHITELIST='["DEVELOPER_OVER_9999"]'`
-
-
-#### POCKET_CORE_SERVICE_WHITELIST `Required`
-Receives a .json with the service whitelist
-
-> Defaults to `[]`
-
-> Example `POCKET_CORE_SERVICE_WHITELIST='["SERVICE999"]'`
-
-
-#### POCKET_CORE_CHAINS `Required`
-Receives a .json with the chains.json information
-
-> Defaults to `[]`
-
-> Example `POCKET_CORE_CHAINS='[{"blockchain":{"name":"AION","netid":"256","version":"0"},"port":"80","medium":"rpc","host":"myaionmainnetnode.com"},{"blockchain":{"name":"AION","netid":"32","version":"0"},"port":"80","medium":"rpc","host":"myaionmasterynode.com"},{"blockchain":{"name":"ETH","netid":"1","version":"0"},"port":"80","medium":"rpc","host":"mygethmainnetnode.com"},{"blockchain":{"name":"ETH","netid":"4","version":"0"},"port":"80","medium":"rpc","host":"mygethtestnetnode.com"}]'`
-
 
 ## Examples
 
