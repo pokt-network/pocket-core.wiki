@@ -140,3 +140,32 @@ $ docker pull poktnetwork/pocket-core:mvp-latest &&
     -e POCKET_CORE_CHAINS='[{"blockchain":{"name":"AION","netid":"256","version":"0"},"port":"80","medium":"rpc","host":"myaionmainnetnode.com"},{"blockchain":{"name":"AION","netid":"32","version":"0"},"port":"80","medium":"rpc","host":"myaionmasterynode.com"},{"blockchain":{"name":"ETH","netid":"1","version":"0"},"port":"80","medium":"rpc","host":"mygethmainnetnode.com"},{"blockchain":{"name":"ETH","netid":"4","version":"0"},"port":"80","medium":"rpc","host":"mygethtestnetnode.com"}]'
     -it poktnetwork/pocket-core:mvp-latest
 ```
+
+### Passing `chains.json` configuration via volume mapping
+
+Docker allows you to map a directory in the host machine to a directory in the Docker container, which you can use to map your `datadir` and extract the `chains.json` from there using the `-v` flag. Let's take a look at the example below:
+
+```
+$ docker pull poktnetwork/pocket-core:mvp-latest && 
+  docker run 
+    -u root
+    -e POCKET_CORE_SERVICE_IP=yourservicenode.com
+    -e POCKET_CORE_SERVICE_PORT=443
+    -e POCKET_CORE_SERVICE_GID=EXAMPLE_GID  
+    -v <absolute_host_directory>:/go/src/github.com/pokt-network/pocket-core/datadir
+    -it poktnetwork/pocket-core:mvp-latest
+```
+
+Or if you modified the data dir location using the `POCKET_PATH_DATADIR`, you must use that in the `-v` argument, please see the example below:
+
+```
+$ docker pull poktnetwork/pocket-core:mvp-latest && 
+  docker run 
+    -u root
+    -e POCKET_CORE_SERVICE_IP=yourservicenode.com
+    -e POCKET_CORE_SERVICE_PORT=443
+    -e POCKET_CORE_SERVICE_GID=EXAMPLE_GID
+    -e POCKET_PATH_DATADIR=my_custom_data_dir  
+    -v <absolute_host_directory>:/go/src/github.com/pokt-network/pocket-core/my_custom_data_dir  # See here the value is reflected
+    -it poktnetwork/pocket-core:mvp-latest
+```
