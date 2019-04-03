@@ -2,6 +2,12 @@
 
 * Having Docker available in the server machine, for installation please refer to the following link: [https://docs.docker.com/install](https://docs.docker.com/install).
 
+## Downloading the Pocket Core MVP image
+
+Remember to keep your image updated by running the following command:
+
+> `docker rmi -f poktnetwork/pocket-core:mvp-latest && docker pull poktnetwork/pocket-core:mvp-latest`
+
 ## Using `docker run`
 
 During this tutorial we will be using the `docker run` and a series of environment variables to configure your Pocket Core Service Node. All environment variables are passed using the `-e` argument of the `docker run` command. For example:
@@ -17,7 +23,7 @@ Pocket team and will serve as the primary means of authentication with the Trust
 > Example `POCKET_CORE_SERVICE_GID=GID1`
 
 #### POCKET_CORE_SERVICE_IP `Required`
-The IP, domain, loadbalancer or proxy that points to your Service Node.
+The IP, domain, load balancer or proxy that points to your Service Node.
 
 _NOTE: In case you are hosting more than one service node and/or will expect to receive higher traffic, we suggest to set it up behind a load balancer_
 
@@ -108,8 +114,7 @@ In order to download the configuration properly from S3. You will also need to d
 Please refer to example below to see how you can run a Pocket Core Service Node using S3 to fetch your `chains.json` configuration:
 
 ``` 
-$ docker pull poktnetwork/pocket-core:mvp-latest &&
-  docker run 
+$ docker run 
     -e POCKET_CORE_SERVICE_IP=yourservicenode.com
     -e POCKET_CORE_SERVICE_PORT=443 
     -e POCKET_CORE_SERVICE_GID=EXAMPLE_GID  
@@ -134,8 +139,7 @@ Receives a JSON Array with the `chains.json` information.
 #### Example
 
 ```
-$ docker pull poktnetwork/pocket-core:mvp-latest && 
-  docker run 
+$ docker run 
     -e POCKET_CORE_SERVICE_IP=yourservicenode.com
     -e POCKET_CORE_SERVICE_PORT=443
     -e POCKET_CORE_SERVICE_GID=EXAMPLE_GID  
@@ -148,8 +152,7 @@ $ docker pull poktnetwork/pocket-core:mvp-latest &&
 Docker allows you to map a directory in the host machine to a directory in the Docker container, which you can use to map your `datadir` and extract the `chains.json` from there using the `-v` flag. Let's take a look at the example below:
 
 ```
-$ docker pull poktnetwork/pocket-core:mvp-latest && 
-  docker run 
+$ docker run 
     -u root
     -e POCKET_CORE_SERVICE_IP=yourservicenode.com
     -e POCKET_CORE_SERVICE_PORT=443
@@ -161,8 +164,7 @@ $ docker pull poktnetwork/pocket-core:mvp-latest &&
 Or if you modified the data dir location using the `POCKET_PATH_DATADIR`, you must use that in the `-v` argument, please see the example below:
 
 ```
-$ docker pull poktnetwork/pocket-core:mvp-latest && 
-  docker run 
+$ docker run 
     -u root
     -e POCKET_CORE_SERVICE_IP=yourservicenode.com
     -e POCKET_CORE_SERVICE_PORT=443
