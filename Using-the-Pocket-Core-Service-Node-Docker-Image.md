@@ -1,15 +1,17 @@
-# Configuring your Pocket Core Docker image
-
-Below you will find all the necessary steps to run the Pocket Core MVP image.
-
 # Environment variables configuration
 
 _NOTE: For more information about the configuration files, please refer to [configuration files for Pocket Core MVP](https://github.com/pokt-network/pocket-core/wiki/Config-Files-For-Pocket-Core-MVP)_
 
 ## Server configuration related variables
 
+#### POCKET_CORE_SERVICE_GID `Required`
+The unique identifier for all of your Service Nodes instances. This GID will be provided by the 
+Pocket team and will serve as the primary means of authentication with the Trusted MVP Dispatch Node.
+
+> Example `POCKET_CORE_SERVICE_GID=GID1`
+
 #### POCKET_CORE_SERVICE_IP `Required`
-The IP, domain, loadbalancer or proxy that points to the service nodes.
+The IP, domain, loadbalancer or proxy that points to your Service Node.
 
 _NOTE: In case you are hosting more than one service node and/or will expect to receive higher traffic, we suggest to set it up behind a load balancer_
 
@@ -19,7 +21,6 @@ _NOTE: In case you are hosting more than one service node and/or will expect to 
 
 > Defaults to `POCKET_CORE_SERVICE_IP=127.0.0.1`
 
-
 #### POCKET_CORE_SERVICE_PORT `Required`
 The port to be used to connect using your `POCKET_CORE_SERVICE_IP`
 
@@ -28,28 +29,6 @@ _NOTE: In case you are going to production, we suggest to use `443` and setup pr
 > Example `POCKET_CORE_SERVICE_PORT=443`
 
 > Defaults to `POCKET_CORE_SERVICE_PORT=80`
-
-#### POCKET_CORE_DISPATCH_IP
-Dispatch node address
-
-> Defaults to `dispatch.pokt.network`
-
-> Example `POCKET_CORE_DISPATCH=dispatch.pokt.network`
-
-
-#### POCKET_CORE_DISPATCH_PORT
-Dispatch node port (defaults to `443`)
-
-> Defaults to `443`
-
-> Example `POCKET_CORE_DISPATCH_PORT=443`
-
-
-#### POCKET_CORE_SERVICE_GID `Required`
-The unique identifier for all of your Service Nodes instances. This GID will be provided by the 
-Pocket Core team and will serve as the primary means of authentication with the Trusted MVP Dispatch Node
-
-> Example `POCKET_CORE_SERVICE_GID=GID1`
 
 #### POCKET_PATH_DATADIR 
 Absolute path to the data directory (defaults to `datadir`)
