@@ -8,6 +8,12 @@ If you are hosting Pocket Core on your local machine, each available endpoint ca
 ## Welcome to Pocket Core Docs
 This simple API guide is an easy to use reference for Pocket Core (MVP). Pocket Core's API may be designed differently then API's you have seen before. It is a blend between a RESTful and a JSON RPC architecture. Using the guide below, it should be very apparent how to access the API from each endpoint.
 
+In addition to this guide, we have created 3 different client SDKs that will enhance your development experience when interacting with the Pocket Core MVP ecosystem, you can find them below:
+
+* Android: [Pocket Android](https://github.com/pokt-network/pocket-android)
+* iOS (Swift): [Pocket Swift](https://github.com/pokt-network/pocket-swift)
+* Javascript: [Pocket JS](https://github.com/pokt-network/pocket-js)
+
 Just a tip: this guide is simply a front end to a series of already exposed GET requests. So if you're running a PC instance, just go to localhost:port/v1/routes to see all the possible routes and visit each route through your browser to see a local JSON version of this guide!
 
 ## Relay API Reference
