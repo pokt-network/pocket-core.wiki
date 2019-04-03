@@ -164,7 +164,7 @@ $ docker run
     -e POCKET_CORE_SERVICE_IP=yourservicenode.com
     -e POCKET_CORE_SERVICE_PORT=443
     -e POCKET_CORE_SERVICE_GID=EXAMPLE_GID  
-    -v <absolute_host_directory>:/go/src/github.com/pokt-network/pocket-core/datadir
+    -v $PWD/datadir:/go/src/github.com/pokt-network/pocket-core/datadir
     -it poktnetwork/pocket-core:mvp-latest
 ```
 
@@ -178,8 +178,8 @@ $ docker run
     -e POCKET_CORE_SERVICE_PORT=443
     -e POCKET_CORE_SERVICE_GID=EXAMPLE_GID
     -e POCKET_PATH_DATADIR=my_custom_data_dir  
-    -v $PWD:/go/src/github.com/pokt-network/pocket-core/my_custom_data_dir  # See here the value is reflected
+    -v $PWD/datadir:/go/src/github.com/pokt-network/pocket-core/datadir  # See here the value is reflected
     -it poktnetwork/pocket-core:mvp-latest
 ```
-_NOTE: `Do not use in Production` this example is just for educational purposes.
+_NOTE: `Do not use this example in Production` this last two examples uses `-u root` (run container as root) and are only just for educational purposes.
 For security concerns `It is NOT recommended to run any application as root`_ 
