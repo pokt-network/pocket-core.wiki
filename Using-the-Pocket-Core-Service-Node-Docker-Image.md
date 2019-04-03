@@ -14,6 +14,10 @@ During this tutorial we will be using the `docker run` and a series of environme
 
 > `docker run -e MY_VAR=myvalue -it poktnetwork/pocket-core:mvp-latest`
 
+Another argument we will be using is `-p`, which allows us to map a port within the Docker container to a port in the host machine, allowing us to access the Pocket Core process running inside the container (By default on the port 8081). For example:
+
+> `docker run -p 8081:8081 -it poktnetwork/pocket-core:mvp-latest`
+
 ## Configuring your Pocket Core Service Node using environment variables
 
 #### POCKET_CORE_SERVICE_GID `Required`
