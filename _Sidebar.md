@@ -12,8 +12,6 @@
 
 [Setup Options](https://github.com/pokt-network/pocket-core/wiki/Service-Node-MVP-Deployment-Options)
 
-[Configuration Files](https://github.com/pokt-network/pocket-core/wiki/Config-Files-For-Pocket-Core-MVP)
-
 [Docker Setup](https://github.com/pokt-network/pocket-core/wiki/Using-the-Pocket-Core-Service-Node-Docker-Image)
 
 ### Client Developers
