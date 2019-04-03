@@ -1,8 +1,4 @@
-# Environment variables configuration
-
-_NOTE: For more information about the configuration files, please refer to [configuration files for Pocket Core MVP](https://github.com/pokt-network/pocket-core/wiki/Config-Files-For-Pocket-Core-MVP)_
-
-## Server configuration related variables
+## Configuring your Pocket Core Service Node
 
 #### POCKET_CORE_SERVICE_GID `Required`
 The unique identifier for all of your Service Nodes instances. This GID will be provided by the 
