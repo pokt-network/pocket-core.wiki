@@ -26,13 +26,6 @@ _NOTE: In case you are going to production, we suggest to use `443` and setup pr
 
 > Defaults to `POCKET_CORE_SERVICE_PORT=80`
 
-#### POCKET_CORE_CHAINS `Required`
-Receives a JSON Array with the chains.json information, for more information about the structure 
-
-> Defaults to `[]`
-
-> Example `POCKET_CORE_CHAINS='[{"blockchain":{"name":"AION","netid":"32"},"port":"80","medium":"rpc","host":"myaionmasterynode.com"},{"blockchain":{"name":"ETH","netid":"4"},"port":"80","medium":"rpc","host":"mygethtestnetnode.com"}]'`
-
 #### POCKET_PATH_DATADIR 
 Absolute path to the data directory (defaults to `datadir`)
 
@@ -67,6 +60,13 @@ In order to download the configuration properly from S3. You will also need to d
 > Example with bucket subdirectory: sub-directory `POCKET_CORE_S3_CONFIG_URL=s3://mypocketconfigbucket/staging`
 
 ## Passing local configuration via env variable
+
+#### POCKET_CORE_CHAINS `Required`
+Receives a JSON Array with the chains.json information, for more information about the structure 
+
+> Defaults to `[]`
+
+> Example `POCKET_CORE_CHAINS='[{"blockchain":{"name":"AION","netid":"32"},"port":"80","medium":"rpc","host":"myaionmasterynode.com"},{"blockchain":{"name":"ETH","netid":"4"},"port":"80","medium":"rpc","host":"mygethtestnetnode.com"}]'`
 
 ## Examples
 
