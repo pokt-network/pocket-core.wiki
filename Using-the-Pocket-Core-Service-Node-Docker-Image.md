@@ -170,6 +170,8 @@ $ docker run
     -e POCKET_CORE_SERVICE_PORT=443
     -e POCKET_CORE_SERVICE_GID=EXAMPLE_GID
     -e POCKET_PATH_DATADIR=my_custom_data_dir  
-    -v <absolute_host_directory>:/go/src/github.com/pokt-network/pocket-core/my_custom_data_dir  # See here the value is reflected
+    -v $PWD:/go/src/github.com/pokt-network/pocket-core/my_custom_data_dir  # See here the value is reflected
     -it poktnetwork/pocket-core:mvp-latest
 ```
+_NOTE: `Do not use in Production` this example is just for educational purposes.
+By security concerns `It is NOT recommended to run any application as root`_ 
