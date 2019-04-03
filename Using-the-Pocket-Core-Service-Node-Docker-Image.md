@@ -174,4 +174,4 @@ $ docker run
     -it poktnetwork/pocket-core:mvp-latest
 ```
 _NOTE: `Do not use in Production` this example is just for educational purposes.
-By security concerns `It is NOT recommended to run any application as root`_ 
+For security concerns `It is NOT recommended to run any application as root`_ 
