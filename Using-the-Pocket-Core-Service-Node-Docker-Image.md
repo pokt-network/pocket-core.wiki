@@ -88,6 +88,8 @@ Please see the example below to see what the contents of the `chains.json` file 
 
 ### Fetching `chains.json` from a S3 bucket
 
+To pull your `chains.json` from a S3 bucket, we will use the `POCKET_CORE_S3_CONFIG_URL` environment variable described below.
+
 #### POCKET_CORE_S3_CONFIG_URL `Required`
 Receives a URL for a S3 bucket or a S3 bucket and directory path to download configurations from. If not provided, it will lookup your configuration using the `POCKET_CORE_CHAINS` environment variable. The bucket must contain a file named `chains.json`.
 
