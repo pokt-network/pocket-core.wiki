@@ -53,6 +53,13 @@ Absolute path to the data directory (defaults to `datadir`)
 
 > Example `POCKET_PATH_DATADIR=datadir`
 
+#### POCKET_CORE_REQUEST_TIMEOUT 
+Default request timeout (in ms) to use when doing network requests (defaults to `0`)
+
+> Defaults to `0`
+
+> Example `POCKET_CORE_REQUEST_TIMEOUT=1000`
+
 ## The `chains.json` file
 
 In order to connect your Pocket Core instance to your blockchain nodes, you're going to need to specify a `chains.json` file, which you can do in different ways:
