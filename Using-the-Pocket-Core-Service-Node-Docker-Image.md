@@ -79,7 +79,7 @@ Please see the example below to see what the contents of the `chains.json` file 
     },
     "host":"mygethrinkebynode.com",
     "port": "443",
-    "medium": "rpc"
+    "path": ""
   },
   {
     "blockchain": {
@@ -88,7 +88,7 @@ Please see the example below to see what the contents of the `chains.json` file 
     },
     "host":"myaionmasterynode.com",
     "port": "443",
-    "medium": "rpc"
+    "path": ""
   }
 ]
 ````
