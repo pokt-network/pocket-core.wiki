@@ -77,18 +77,14 @@ Please see the example below to see what the contents of the `chains.json` file 
       "name": "ETH",
       "netid": "4"
     },
-    "host":"mygethrinkebynode.com",
-    "port": "443",
-    "path": ""
+    "url":"mygethrinkebynode.com:443"
   },
   {
     "blockchain": {
       "name": "AION",
       "netid": "32"
     },
-    "host":"myaionmasterynode.com",
-    "port": "443",
-    "path": ""
+    "host":"myaionmasterynode.com:80"
   }
 ]
 ````
