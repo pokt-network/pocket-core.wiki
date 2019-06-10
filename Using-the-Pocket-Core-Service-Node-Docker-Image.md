@@ -84,7 +84,7 @@ Please see the example below to see what the contents of the `chains.json` file 
       "name": "AION",
       "netid": "32"
     },
-    "host":"myaionmasterynode.com:80"
+    "url":"myaionmasterynode.com:80"
   }
 ]
 ````
