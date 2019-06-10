@@ -93,11 +93,7 @@ Please see the example below to see what the contents of the `chains.json` file 
 
 `netid` is the network id that you are running of the specific hosted blockchain, this is used to differentiate a testnet request from a mainnet one. The convention is to use whatever identifies that specific network (e.g. `4` for Ethereum's Rinkeby testnet, `32` for AION's Mastery testnet).
 
-`host` is the host in which you are running the specified blockchain node. Make sure your Docker Container has network access to this host, if Pocket Core cannot reach it, it won't spin up. For more information on Docker Networking please refer to the following link: [https://docs.docker.com/network/](https://docs.docker.com/network/).
-
-`port` is the port in which you are running the specified blockchain node, in the `host` mentioned above.
-
-`medium` is the medium by which Pocket Core will connect to your blockchain node, currently `rpc` is the only supported medium of communication.
+`url` is the url in which you are running the specified blockchain node. Make sure your Docker Container has network access to this url, if Pocket Core cannot reach it, it won't spin up. For more information on Docker Networking please refer to the following link: [https://docs.docker.com/network/](https://docs.docker.com/network/).
 
 ### Fetching `chains.json` from a S3 bucket
 
@@ -152,7 +148,7 @@ $ docker run
     -e POCKET_CORE_SERVICE_IP=yourservicenode.com
     -e POCKET_CORE_SERVICE_PORT=443
     -e POCKET_CORE_SERVICE_GID=EXAMPLE_GID  
-    -e POCKET_CORE_CHAINS='[{"blockchain":{"name":"AION","netid":"256","version":"0"},"port":"80","medium":"rpc","host":"myaionmainnetnode.com"},{"blockchain":{"name":"AION","netid":"32","version":"0"},"port":"80","medium":"rpc","host":"myaionmasterynode.com"},{"blockchain":{"name":"ETH","netid":"1","version":"0"},"port":"80","medium":"rpc","host":"mygethmainnetnode.com"},{"blockchain":{"name":"ETH","netid":"4","version":"0"},"port":"80","medium":"rpc","host":"mygethtestnetnode.com"}]'
+    -e POCKET_CORE_CHAINS='[{"blockchain":{"name":"AION","netid":"256","version":"0"},"url":"myaionmainnetnode.com"},{"blockchain":{"name":"AION","netid":"32","version":"0"},"url":"myaionmasterynode.com"},{"blockchain":{"name":"ETH","netid":"1","version":"0"},"url":"mygethmainnetnode.com"},{"blockchain":{"name":"ETH","netid":"4","version":"0"},"url":"mygethtestnetnode.com"}]'
     -it poktnetwork/pocket-core:mvp-latest
 ```
 
